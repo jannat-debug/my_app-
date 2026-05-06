@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة التحكم</title>
+    <style>
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+        h2 {
+            text-align: center;
+        }
+        .refresh {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 10px;
+            text-align: center;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h2>📋 قائمة المستخدمين الذين سجلوا دخولهم</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>الاسم</th>
+            <th>الكود</th>
+            <th>IP</th>
+            <th>وقت الدخول</th>
+        </tr>
+        {% for row in logins %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/admin" class="refresh">🔄 تحديث</a>
+    <p style="text-align: center; margin-top: 20px;"><a href="/">🏠 العودة لتسجيل الدخول</a></p>
+</body>
+</html>
